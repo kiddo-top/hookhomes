@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Property Detail - HomeHunting</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #f8f9fa;
+      color: #333;
+    }
+
+    header {
+      background: #2c3e50;
+      padding: 1rem 0;
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      color: white;
+      font-size: 1.4rem;
+      font-weight: bold;
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 1.5rem;
+    }
+
+    .nav-links a {
+      color: white;
+      text-decoration: none;
+    }
+
+    .slider-container {
+      max-width: 1000px;
+      margin: 2rem auto;
+      position: relative;
+      padding: 0 20px;
+    }
+
+    .slides {
+      position: relative;
+      height: 450px;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #e0e0e0; /* fallback if images fail */
+    }
+
+    .slides img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: none;
+    }
+
+    .slides img.active {
+      display: block;
+    }
+
+    .slider-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(0,0,0,0.6);
+      color: white;
+      border: none;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      font-size: 20px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 10;
+    }
+
+    .prev { left: 20px; }
+    .next { right: 20px; }
+
+    .property-details {
+      max-width: 1000px;
+      margin: 2rem auto;
+      padding: 0 20px;
+    }
+
+    .detail-card {
+      background: white;
+      padding: 2rem;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    .detail-card h2 {
+      color: #2c3e50;
+      margin-bottom: 1.2rem;
+      font-size: 1.8rem;
+    }
+
+    .detail-row {
+      margin-bottom: 1rem;
+    }
+
+    .detail-label {
+      font-weight: bold;
+      color: #2c3e50;
+    }
+
+    .back-btn {
+      display: inline-block;
+      margin: 2rem 0;
+      padding: 12px 24px;
+      background: #3498db;
+      color: white;
+      text-decoration: none;
+      border-radius: 8px;
+      font-weight: bold;
+    }
+
+    .back-btn:hover {
+      background: #2980b9;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem;
+      color: #777;
+      margin-top: 2rem;
+      border-top: 1px solid #eee;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-container">
+      <a href="index.html" class="logo">HomeHunting</a>
+      <ul class="nav-links">
+        <li><a href="home.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="help.html">Help</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <section class="slider-container">
+    <div class="slides" id="slides"></div>
+    <button class="slider-btn prev" onclick="prevSlide()">&#10094;</button>
+    <button class="slider-btn next" onclick="nextSlide()">&#10095;</button>
+  </section>
+
+  <section class="property-details">
+    <div class="detail-card" id="detail-card">
+      <!-- Content will be injected by JS -->
+    </div>
+    <a href="home.html" class="back-btn">← Back to Listings</a>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 HomeHunting. All rights reserved.</p>
+  </footer>
+
+  <script>
+    const properties = {
+      "1": {
+        title: "Caritas Apartments",
+        location: "Embu, Kangaru",
+        price: "8,000 KSH / month",
+        description: "Compact apartment ideal for singles or students.",
+        amenities: "WiFi, Laundry",
+        images: [
+          "image/caritas2.jpg",
+          "image/caritas3.jpg"
+        ]
+      },
+      "2": {
+        title: "Greenlife Apartments",
+        location: "Embu, Maddonah",
+        price: "6,500 KSH / month",
+        description: "Luxury apartment with modern facilities and serene environment.",
+        amenities: "WiFi, Gym, Parking",
+        images: [
+          "image/green3.jpg",
+          "image/green2.jpg"
+        ]
+      },
+      "3": {
+        title: "Mackays Apartments",
+        location: "Embu, Kangaru",
+        price: "7,000 KSH / month",
+        description: "Charming cottage with cozy interior and peaceful surroundings.",
+        amenities: "WiFi, Garden, Parking",
+        images: [
+          "image/exterior2.jpg",
+          "image/exterir3.jpg",
+        ]
+      },
+      "4": {
+        title: "koimugo Apartments",
+        location: "Embu, Kangaru",
+        price: "10,000 KSH / month",
+        description: "Spacious loft with modern decor and high-end finishes.",
+        amenities: "WiFi, Gym, Parking",
+        images: [
+          "image/koimugo2.jpg",
+          "image/koimugo3.jpg",
+        ]
+      },
+      "5": {
+        title: "Rita`s Apartments",
+        location: "Embu, Kangaru",
+        price: "9,000 KSH / month",
+        description: "Family-friendly home with 2 bedrooms and large living area.",
+        amenities: "WiFi, Garden, Parking",
+        images: [
+          "image/rita3.jpg",
+          "image/ritas2.jpg",
+        ]
+      },
+      "6": {
+        title: "Njukiri Apartments",
+        location: "Embu, Kangaru",
+        price: "11,000 KSH / month",
+        description: "Luxurious apartment with breathtaking sunset views.",
+        amenities: "WiFi, Garden, Parking",
+        images: [
+          "image/njukiri2.jpg",
+          "image/njukiri3.jpg",
+      ]
+      }
+    };
+
+    // Get property ID from URL
+    const urlParams = new URLSearchParams(window.location.search);
+    const id = urlParams.get('id') || "1";
+    const property = properties[id];
+
+    const detailCard = document.getElementById('detail-card');
+    const slidesContainer = document.getElementById('slides');
+
+    if (!property) {
+      detailCard.innerHTML = '<h2 style="color: #e74c3c;">Property Not Found</h2><p>The property you requested does not exist.</p>';
+      slidesContainer.style.display = 'none';
+    } else {
+      // Render property details
+      detailCard.innerHTML = `
+        <h2>${property.title}</h2>
+        <div class="detail-row">
+          <span class="detail-label">Location:</span> 
+          <span>${property.location}</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">Price:</span> 
+          <span>${property.price}</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">Description:</span> 
+          <span>${property.description}</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">Amenities:</span> 
+          <span>${property.amenities}</span>
+        </div>
+      `;
+
+      // Render images
+      slidesContainer.innerHTML = '';
+      property.images.forEach((src, index) => {
+        const img = document.createElement('img');
+        img.src = src;
+        img.alt = `${property.title} - View ${index + 1}`;
+        if (index === 0) img.classList.add('active');
+        slidesContainer.appendChild(img);
+      });
+
+      // Slider logic
+      let currentSlide = 0;
+      const slides = slidesContainer.querySelectorAll('img');
+
+      function showSlide(index) {
+        slides.forEach(slide => slide.classList.remove('active'));
+        slides[index].classList.add('active');
+        currentSlide = index;
+      }
+
+      // Expose functions globally for inline onclick
+      window.prevSlide = () => {
+        currentSlide = (currentSlide - 1 + slides.length) % slides.length;
+        showSlide(currentSlide);
+      };
+
+      window.nextSlide = () => {
+        currentSlide = (currentSlide + 1) % slides.length;
+        showSlide(currentSlide);
+      };
+    }
+  </script>
+</body>
+</html>
